@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Voxel Platform</title>
+  <meta name="description" content="A genuine Minecraft Java Edition launcher and server platform.">
+  <style>
+    :root {
+      color-scheme: dark;
+      --background: #090c12;
+      --surface: #121823;
+      --surface-2: #192230;
+      --text: #f4f7fb;
+      --muted: #9da7b8;
+      --green: #70c660;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Inter, "Segoe UI", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 80% 10%, rgba(112, 198, 96, .14), transparent 28rem),
+        var(--background);
+    }
+    nav {
+      height: 72px;
+      display: flex;
+      align-items: center;
+      max-width: 1120px;
+      margin: auto;
+      padding: 0 24px;
+      border-bottom: 1px solid #202735;
+    }
+    nav strong { letter-spacing: .12em; color: #86d479; }
+    nav span { margin-left: auto; color: var(--muted); font-size: 14px; }
+    main {
+      max-width: 1120px;
+      margin: auto;
+      padding: 88px 24px 48px;
+    }
+    .hero {
+      display: grid;
+      grid-template-columns: 1.25fr .75fr;
+      gap: 64px;
+      align-items: center;
+    }
+    h1 {
+      max-width: 760px;
+      margin: 0 0 20px;
+      font-size: clamp(44px, 8vw, 82px);
+      line-height: .96;
+      letter-spacing: -.055em;
+    }
+    .lead {
+      max-width: 680px;
+      color: var(--muted);
+      font-size: 19px;
+      line-height: 1.65;
+    }
+    .actions { display: flex; gap: 12px; margin-top: 32px; flex-wrap: wrap; }
+    .button {
+      display: inline-flex;
+      min-height: 48px;
+      align-items: center;
+      justify-content: center;
+      border-radius: 9px;
+      padding: 0 18px;
+      color: white;
+      text-decoration: none;
+      font-weight: 700;
+      background: var(--green);
+    }
+    .button.secondary {
+      background: var(--surface-2);
+      border: 1px solid #293445;
+    }
+    .card {
+      border: 1px solid #252e3d;
+      border-radius: 16px;
+      background: rgba(18, 24, 35, .92);
+      padding: 24px;
+      box-shadow: 0 24px 80px rgba(0, 0, 0, .28);
+    }
+    .card h2 { margin: 0 0 18px; font-size: 18px; }
+    .status {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 13px 0;
+      border-top: 1px solid #252e3d;
+      color: var(--muted);
+    }
+    .status strong { color: var(--text); }
+    .features {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 72px;
+    }
+    .feature {
+      min-height: 150px;
+      padding: 22px;
+      border: 1px solid #252e3d;
+      border-radius: 12px;
+      background: var(--surface);
+    }
+    .feature h3 { margin: 0 0 10px; }
+    .feature p { margin: 0; color: var(--muted); line-height: 1.55; }
+    footer {
+      max-width: 1120px;
+      margin: 48px auto 0;
+      padding: 24px;
+      color: var(--muted);
+      border-top: 1px solid #202735;
+      font-size: 13px;
+    }
+    @media (max-width: 820px) {
+      .hero { grid-template-columns: 1fr; }
+      .features { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <strong>VOXEL PLATFORM</strong>
+    <span>Phase 3 foundation</span>
+  </nav>
+  <main>
+    <section class="hero">
+      <div>
+        <h1>Genuine Minecraft.<br>One launcher.</h1>
+        <p class="lead">
+          Java-based launcher architecture for authorized Minecraft Java Edition installations,
+          mod loaders, modpacks, profiles, servers and multiplayer.
+        </p>
+        <div class="actions">
+          <a class="button" href="Minecraft-source.zip" download>Download source ZIP</a>
+          <a class="button secondary" href="https://github.com/stahlhutfabi-design/Minecraft">View GitHub</a>
+        </div>
+      </div>
+      <aside class="card">
+        <h2>Project status</h2>
+        <div class="status"><span>Architecture</span><strong>Ready</strong></div>
+        <div class="status"><span>JavaFX launcher</span><strong>Included</strong></div>
+        <div class="status"><span>Profiles</span><strong>Working</strong></div>
+        <div class="status"><span>Mojang metadata</span><strong>Working</strong></div>
+        <div class="status"><span>Mod loaders/APIs</span><strong>In progress</strong></div>
+      </aside>
+    </section>
+    <section class="features">
+      <article class="feature">
+        <h3>Independent profiles</h3>
+        <p>SQLite-backed profiles with separate versions, loaders and directories.</p>
+      </article>
+      <article class="feature">
+        <h3>Official metadata</h3>
+        <p>Uses Mojang's official version manifest for authorized Minecraft installation data.</p>
+      </article>
+      <article class="feature">
+        <h3>Desktop foundation</h3>
+        <p>Java 21 Gradle modules and a modern JavaFX navigation interface.</p>
+      </article>
+    </section>
+  </main>
+  <footer>
+    Minecraft is a trademark of Microsoft. This project does not distribute Minecraft or redistribute proprietary game files.
+  </footer>
+</body>
+</html>

@@ -1,5 +1,7 @@
 # Minecraft Voxel Platform
 
+[Open the project website](https://stahlhutfabi-design.github.io/Minecraft/)
+
 Genuine Minecraft Java Edition launcher and server management platform.
 
 This repository currently contains the modular Phase 1 foundation. It is being developed
