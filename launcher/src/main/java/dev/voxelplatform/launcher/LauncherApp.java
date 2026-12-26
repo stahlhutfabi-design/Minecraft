@@ -2,6 +2,8 @@ package dev.voxelplatform.launcher;
 
 import dev.voxelplatform.core.AppDirectories;
 import dev.voxelplatform.database.ApplicationDatabase;
+import dev.voxelplatform.database.Profile;
+import dev.voxelplatform.database.ProfileRepository;
 import javafx.application.Application;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
@@ -10,14 +12,18 @@ import javafx.scene.control.*;
 import javafx.scene.layout.*;
 import javafx.stage.Stage;
 
+import java.sql.SQLException;
+
 public class LauncherApp extends Application {
     private ApplicationDatabase database;
+    private ProfileRepository profiles;
     private StackPane content;
 
     @Override
     public void start(Stage stage) {
         AppDirectories directories = AppDirectories.fromSystem();
         database = new ApplicationDatabase(directories);
+        profiles = new ProfileRepository(database, directories.profiles());
 
         BorderPane root = new BorderPane();
         root.setLeft(createSidebar());
@@ -75,8 +81,7 @@ public class LauncherApp extends Application {
 
     private void showView(String view) {
         Pane pane = switch (view) {
-            case "profiles" -> createPlaceholderView("Game Profiles",
-                    "Create isolated Minecraft installations, loaders and mod sets.");
+            case "profiles" -> createProfilesView();
             case "mods" -> createPlaceholderView("Mod Manager",
                     "CurseForge and Modrinth integrations will be added in later phases.");
             case "modpacks" -> createPlaceholderView("Modpacks",
@@ -121,6 +126,95 @@ public class LauncherApp extends Application {
 
         view.getChildren().addAll(heading, profileCard);
         return view;
+    }
+
+    private VBox createProfilesView() {
+        VBox view = new VBox(16);
+        view.getStyleClass().add("page");
+
+        Label heading = new Label("Game Profiles");
+        heading.getStyleClass().add("page-title");
+
+        GridPane form = new GridPane();
+        form.getStyleClass().add("profile-card");
+        form.setHgap(12);
+        form.setVgap(12);
+
+        TextField name = new TextField();
+        name.setPromptText("Profile name");
+        TextField minecraft = new TextField("1.21.4");
+        ComboBox<String> loader = new ComboBox<>();
+        loader.getItems().setAll("Vanilla", "Fabric", "Forge", "NeoForge", "Quilt");
+        loader.setValue("Fabric");
+        TextField loaderVersion = new TextField();
+        loaderVersion.setPromptText("Optional loader version");
+
+        form.addRow(0, new Label("Name"), name);
+        form.addRow(1, new Label("Minecraft"), minecraft);
+        form.addRow(2, new Label("Loader"), loader);
+        form.addRow(3, new Label("Loader version"), loaderVersion);
+
+        ListView<Profile> profileList = new ListView<>();
+        profileList.setCellFactory(param -> new ListCell<>() {
+            @Override
+            protected void updateItem(Profile item, boolean empty) {
+                super.updateItem(item, empty);
+                setText(empty || item == null ? null
+                        : item.name() + "  |  " + item.minecraftVersion() + "  |  " + item.loader());
+            }
+        });
+        refreshProfiles(profileList);
+
+        Button create = new Button("Create profile");
+        create.getStyleClass().add("play-button");
+        create.setOnAction(event -> {
+            if (name.getText().isBlank()) {
+                showAlert("Profile name is required.");
+                return;
+            }
+            try {
+                profiles.create(
+                        name.getText().trim(),
+                        minecraft.getText().trim(),
+                        loader.getValue(),
+                        loaderVersion.getText().trim()
+                );
+                name.clear();
+                loaderVersion.clear();
+                refreshProfiles(profileList);
+            } catch (SQLException | java.io.IOException exception) {
+                showAlert("Could not create profile: " + exception.getMessage());
+            }
+        });
+
+        Button delete = new Button("Delete");
+        delete.setOnAction(event -> {
+            Profile selected = profileList.getSelectionModel().getSelectedItem();
+            if (selected == null) return;
+            try {
+                profiles.delete(selected.id());
+                refreshProfiles(profileList);
+            } catch (SQLException exception) {
+                showAlert("Could not delete profile: " + exception.getMessage());
+            }
+        });
+
+        HBox actions = new HBox(12, create, delete);
+        view.getChildren().addAll(heading, form, actions, profileList);
+        return view;
+    }
+
+    private void refreshProfiles(ListView<Profile> profileList) {
+        try {
+            profileList.getItems().setAll(profiles.list());
+        } catch (SQLException exception) {
+            showAlert("Could not read profiles: " + exception.getMessage());
+        }
+    }
+
+    private void showAlert(String message) {
+        Alert alert = new Alert(Alert.AlertType.INFORMATION, message, ButtonType.OK);
+        alert.showAndWait();
     }
 
     private VBox createPlaceholderView(String title, String description) {
